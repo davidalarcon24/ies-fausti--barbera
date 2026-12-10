@@ -25,4 +25,9 @@ A continuacios tenemos una lista de **Profesores** y otra de **Módulos:**
 ![Una imagen del instituto](/OIP-3865001476.jpg)
 
 
+> [!IMPORTANT]
 > Como dijo Oscar: Las preguntas al foro :+1: :+1:
+
+
+> [!NOTE]
+> Anotop At
