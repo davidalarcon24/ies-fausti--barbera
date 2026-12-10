@@ -22,7 +22,7 @@ A continuacios tenemos una lista de **Profesores** y otra de **Módulos:**
 7. Marisa Cervera
 
 
-![Una imagen del instituto]()
+![Una imagen del instituto](/OIP-3865001476.jpg)
 
 
 > Como dijo Oscar: Las preguntas al foro :+1: :+1:
