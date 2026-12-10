@@ -1,0 +1,130 @@
+package UD04;
+
+import java.util.Random;
+
+public class Arrays {
+
+    public static void main(String[] args) {
+
+        // IMPORTS
+        Random rd = new Random();
+
+        // ARRAYS
+        int[] passwordOrder = new int[10];
+        String[] passwordLetras = new String[10];
+
+        String letras = "abcdefghijklmnopqrstuvwxyz";
+        String[] abcLetras = letras.split("");
+
+        // VARIABLE
+        int contraEncontrada = 0;
+        int numeroRandom = 0;
+
+        // TOTALES
+        int total10Posiciones = 0;
+        int totalLetrasC = 0;
+        int totalLetrasZ = 0;
+        int totalSumaPares = 0;
+        int totalSumaImpares = 0;
+
+        // CONTRA FINAL
+        String contraFinal = "";
+
+        // INTENTOS
+        int contadorIntentos = 0;
+
+        // VARIABLES CHECKEO
+        int seCumpleCondicionUI = 0;
+
+        while (contraEncontrada == 0) {
+
+            // CONTADOR
+            contadorIntentos += 1;
+
+            // RESETEAR VARIABLES
+            total10Posiciones = 0;
+            totalLetrasC = 0;
+            totalLetrasZ = 0;
+            seCumpleCondicionUI = 0;
+            totalSumaImpares = 0;
+            totalSumaPares = 0;
+            contraFinal = "";
+
+            // GUARDAR LETRAS EN SU RESPECTIVA POSICION
+            for (int i = 0; i < passwordOrder.length; i++) {
+
+                numeroRandom = rd.nextInt(abcLetras.length);
+                total10Posiciones += numeroRandom;
+                passwordOrder[i] = numeroRandom;
+                System.out.println("Numero aleatorio: " + numeroRandom + " | Letra: " + abcLetras[numeroRandom] + " | Posicion: " + i);
+
+                // CHECKEAR SI ES C O Z && SUMAR 1
+                if (abcLetras[numeroRandom].equals("c")) {
+                    totalLetrasC += 1;
+                    System.out.println("Se ha obtenido la letra C | Total letras C: " + totalLetrasC);
+                }
+                else if (abcLetras[numeroRandom].equals("z")) {
+                    totalLetrasZ += 1;
+                    System.out.println("Se ha obtenido la letra Z | Total letras Z: " + totalLetrasZ);
+                }
+
+
+                // CHECKEAR UI SEGUIDAS
+                if (i != 0) {
+                    String anteriorLetra = abcLetras[passwordOrder[i - 1]];
+                    if (abcLetras[numeroRandom].equals("i") && anteriorLetra.equals("u")) {
+                        System.out.println("Se cumplio la condicion UI!");
+                        seCumpleCondicionUI = 1;
+                    }
+                }
+            }
+
+
+            // SUMA 130!
+            if (total10Posiciones == 130 && totalLetrasC >= 1 && totalLetrasZ >= 1 && seCumpleCondicionUI == 1) {
+
+                // SUMA DE PARES & IMPARES
+                for (int i = 0; i < passwordOrder.length; i++) {
+                    if (i % 2 == 0) {
+
+                        // PARES
+                        totalSumaPares += passwordOrder[i];
+
+                    } else {
+
+                        // IMPARES
+                        totalSumaImpares += passwordOrder[i];
+                    }
+                }
+                System.out.println("Suma total pares: " + totalSumaPares);
+                System.out.println("Suma total impares: " + totalSumaImpares);
+
+                // CHECK PARES & IMPARES
+                if (totalSumaPares >= 65 && totalSumaImpares >= 65) {
+
+                    // GUARDAR CONTRASEÑA FINAL EN LETRAS EN UNA VARIABLE
+                    for (int i = 0; i < passwordOrder.length; i++) {
+                        contraFinal += abcLetras[passwordOrder[i]];
+                    }
+
+                    // CONTRASEÑA ENCONTRADA
+                    System.out.println("SE HA ENCONTRADO LA CONTRASEÑA!");
+                    System.out.println("Contraseña: " + contraFinal);
+                    System.out.println("Contador total de intentos: " + contadorIntentos);
+                    System.out.println("Se han cumplido todas las condiciones!");
+
+                    // Finalizar bucle
+                    contraEncontrada = 1;
+
+                } else {
+                    // PARES & IMPARES NO SUMAN LO Q DEBERIA DE SUMAR
+                    System.out.println("Los pares & impares no suman lo q deberia de sumar!");
+                    System.out.println("No se han cumplido las condiciones!");
+                }
+
+            } else {
+                System.out.println("No se han cumplido todas las condiciones!");
+            }
+        }
+    }
+}
